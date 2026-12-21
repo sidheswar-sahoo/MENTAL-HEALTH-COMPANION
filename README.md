@@ -4,7 +4,7 @@ Mitra means "friend" in Sanskrit. This is a small wellness companion for student
 
 I built it as a Flask web app for the topic **AI-Based Mental Health & Wellness Companion for Students**. It runs fully offline, so there are no API keys and no data leaves your machine.
 
-## What's inside
+## Different Features 
 
 - **Companion chat:** a chatbot that understands common student worries (stress,anxiety,sleep,loneliness,motivation) and replies according to how the message feels.
 - **Mood tracker:** log how you feel on a 1 to 5 scale,with an optional note.
@@ -15,7 +15,7 @@ I built it as a Flask web app for the topic **AI-Based Mental Health & Wellness 
 
 ## How it works
 
-### The big picture
+### The overal workflow
 
 ```mermaid
 flowchart LR
