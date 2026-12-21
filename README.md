@@ -1,18 +1,16 @@
 # Mitra
 
-*Mitra* means "friend" in Sanskrit. This is a small wellness companion for students: a place to check in with your mood, write things down, and talk to a chatbot when exams and deadlines get heavy.
+*Mitra* means "friend" in Sanskrit. This is a small wellness companion for students: a place to check in with your mood,write things down,and talk to a chatbot when exams and deadlines get heavy.
 
 I built it as a Flask web app for the topic **AI-Based Mental Health & Wellness Companion for Students**. It runs fully offline, so there are no API keys and no data leaves your machine.
 
-> **Please note:** Mitra is a student project. It is not a medical tool and it can't diagnose anything. If you or someone you know is in danger, contact local emergency services or a crisis helpline.
-
 ## What's inside
 
-- **Companion chat:** a chatbot that understands common student worries (stress, anxiety, sleep, loneliness, motivation) and replies according to how the message feels.
-- **Mood tracker:** log how you feel on a 1 to 5 scale, with an optional note.
-- **Journal:** write freely. Every entry gets a sentiment score automatically.
-- **Dashboard:** your weekly average mood, a trend chart (Chart.js), recent entries and how many entries were flagged.
-- **Crisis safety net:** if a message or journal entry contains distress language, Mitra shows a support banner and points to the Resources page instead of a normal reply.
+- **Companion chat:** a chatbot that understands common student worries (stress,anxiety,sleep,loneliness,motivation) and replies according to how the message feels.
+- **Mood tracker:** log how you feel on a 1 to 5 scale,with an optional note.
+- **Journal:** write freely.Every entry gets a sentiment score automatically.
+- **Dashboard:** your weekly average mood,a trend chart (Chart.js),recent entries and how many entries were flagged.
+- **Crisis safety net:** if a message or journal entry contains distress language,Mitra shows a support banner and points to the Resources page instead of a normal reply.
 - **Resources page:** general self-help tips and guidance on finding help locally.
 
 ## How it works
