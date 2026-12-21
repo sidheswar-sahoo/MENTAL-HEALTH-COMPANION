@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="font-size:1.8rem;">Mood tracker</h1>
+<p style="color:var(--ink-soft); margin-top:-0.5rem;">A daily check-in takes ten seconds. Patterns over time matter more than any single entry.</p>
+
+<div class="panel">
+  <form method="POST">
+    <label>How are you feeling right now?</label>
+    <div class="mood-scale">
+      <div class="mood-option">
+        <input type="radio" id="m1" name="mood_score" value="1" required>
+        <label for="m1"><span class="mood-emoji">😞</span>Very low</label>
+      </div>
+      <div class="mood-option">
+        <input type="radio" id="m2" name="mood_score" value="2">
+        <label for="m2"><span class="mood-emoji">🙁</span>Low</label>
+      </div>
+      <div class="mood-option">
+        <input type="radio" id="m3" name="mood_score" value="3" checked>
+        <label for="m3"><span class="mood-emoji">😐</span>Neutral</label>
+      </div>
+      <div class="mood-option">
+        <input type="radio" id="m4" name="mood_score" value="4">
+        <label for="m4"><span class="mood-emoji">🙂</span>Good</label>
+      </div>
+      <div class="mood-option">
+        <input type="radio" id="m5" name="mood_score" value="5">
+        <label for="m5"><span class="mood-emoji">😄</span>Great</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="note">Anything you'd like to note? (optional)</label>
+      <textarea id="note" name="note" placeholder="What's contributing to this feeling?"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Log mood</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Your recent check-ins</h2>
+  {% if entries %}
+    <div class="entry-list">
+      {% for e in entries %}
+        <div class="entry-row">
+          <div>
+            <div><strong>{{ e.mood_label }}</strong>{% if e.note %} — {{ e.note }}{% endif %}</div>
+            <div class="entry-meta">{{ e.created_at.strftime('%b %d, %Y %H:%M') }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:var(--ink-soft);">No check-ins logged yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

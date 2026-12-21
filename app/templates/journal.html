@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="font-size:1.8rem;">Journal</h1>
+<p style="color:var(--ink-soft); margin-top:-0.5rem;">Write freely. Each entry is analyzed privately for sentiment — nothing is shared.</p>
+
+<div class="panel">
+  <form method="POST">
+    <div class="form-group">
+      <label for="content">What's on your mind?</label>
+      <textarea id="content" name="content" rows="6" required placeholder="Today felt..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save entry</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Past entries</h2>
+  {% if entries %}
+    <div class="entry-list">
+      {% for e in entries %}
+        <div class="entry-row">
+          <div>
+            <div>{{ e.content }}</div>
+            <div class="entry-meta">{{ e.created_at.strftime('%b %d, %Y %H:%M') }}</div>
+          </div>
+          <span class="tag tag-{{ e.sentiment_label|lower if e.sentiment_label else 'neutral' }}">{{ e.sentiment_label or 'Neutral' }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:var(--ink-soft);">No journal entries yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Mitra — AI Wellness Companion{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="breath-bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.index') }}">
+    <span class="brand-mark" aria-hidden="true"></span>
+    Mitra
+  </a>
+  <nav class="site-nav">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('mood.mood_tracker') }}">Mood</a>
+      <a href="{{ url_for('journal.journal') }}">Journal</a>
+      <a href="{{ url_for('chatbot.chat_page') }}">Companion</a>
+      <a href="{{ url_for('resources.resource_list') }}">Resources</a>
+      <a href="{{ url_for('auth.logout') }}" class="nav-cta">Log out</a>
+    {% else %}
+      <a href="{{ url_for('resources.resource_list') }}">Resources</a>
+      <a href="{{ url_for('auth.login') }}">Log in</a>
+      <a href="{{ url_for('auth.register') }}" class="nav-cta">Get started</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="site-main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>Mitra is a student project and does not replace professional care. In a crisis, contact local emergency services or a helpline immediately.</p>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

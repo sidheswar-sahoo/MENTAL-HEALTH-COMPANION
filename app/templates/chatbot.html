@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="font-size:1.8rem;">Your wellness companion</h1>
+<p style="color:var(--ink-soft); margin-top:-0.5rem;">Talk about anything — stress, sleep, motivation, or just how your day is going.</p>
+
+<div class="panel">
+  <div id="crisisBanner" class="crisis-banner">
+    It sounds like you might be going through something serious. Please reach out to a
+    campus counselor, a trusted adult, or a local crisis helpline right away — you deserve
+    real support. See the <a href="{{ url_for('resources.resource_list') }}" style="color:var(--coral); font-weight:600;">Resources page</a> for immediate options.
+  </div>
+
+  <div class="chat-window" id="chatWindow">
+    {% for h in history %}
+      <div class="bubble bubble-{{ h.sender }}">{{ h.message }}</div>
+    {% endfor %}
+  </div>
+
+  <form id="chatForm" class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type how you're feeling..." autocomplete="off" required>
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const chatWindow = document.getElementById('chatWindow');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const crisisBanner = document.getElementById('crisisBanner');
+
+chatWindow.scrollTop = chatWindow.scrollHeight;
+
+function addBubble(text, sender, crisis=false) {
+  const div = document.createElement('div');
+  div.className = 'bubble bubble-' + sender + (crisis ? ' bubble-crisis' : '');
+  div.textContent = text;
+  chatWindow.appendChild(div);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+chatForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const message = chatInput.value.trim();
+  if (!message) return;
+  addBubble(message, 'user');
+  chatInput.value = '';
+
+  try {
+    const res = await fetch("{{ url_for('chatbot.chat_send') }}", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message })
+    });
+    const data = await res.json();
+    addBubble(data.reply, 'bot', data.risk_flag);
+    if (data.risk_flag) {
+      crisisBanner.classList.add('show');
+    }
+  } catch (err) {
+    addBubble("Sorry, something went wrong. Please try again.", 'bot');
+  }
+});
+</script>
+{% endblock %}

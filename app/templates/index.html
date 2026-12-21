@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">AI-Based Mental Health & Wellness Companion for Students</span>
+    <h1>A calm space to check in with yourself, every day.</h1>
+    <p class="lede">Mitra pairs a supportive AI chatbot with mood tracking and guided journaling, so students can notice patterns in how they feel and reach for the right support — before things get overwhelming.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Start your check-in</a>
+      <a href="{{ url_for('resources.resource_list') }}" class="btn btn-outline">Browse resources</a>
+    </div>
+  </div>
+  <div class="breath-orb">
+    <span>Breathe in… breathe out. You've got this.</span>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <div class="feature-card">
+    <span class="num">Companion</span>
+    <h3>Talk it through</h3>
+    <p>A sentiment-aware chatbot that listens, responds with grounded coping suggestions, and recognizes when to point you toward real human help.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">Mood Tracker</span>
+    <h3>See your patterns</h3>
+    <p>Log how you're feeling in seconds. Simple charts reveal trends across the week so small dips don't go unnoticed.</p>
+  </div>
+  <div class="feature-card">
+    <span class="num">Journal</span>
+    <h3>Write it out</h3>
+    <p>Private journaling with automatic sentiment analysis — a gentle nudge toward resources when an entry signals real distress.</p>
+  </div>
+</section>
+{% endblock %}
