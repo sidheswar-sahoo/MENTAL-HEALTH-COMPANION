@@ -1,6 +1,6 @@
 # Mitra
 
-*Mitra* means "friend" in Sanskrit. This is a small wellness companion for students: a place to check in with your mood,write things down,and talk to a chatbot when exams and deadlines get heavy.
+Mitra means "friend" in Sanskrit. This is a small wellness companion for students: a place to check in with your mood,write things down,and talk to a chatbot when exams and deadlines get heavy.
 
 I built it as a Flask web app for the topic **AI-Based Mental Health & Wellness Companion for Students**. It runs fully offline, so there are no API keys and no data leaves your machine.
 
@@ -119,7 +119,7 @@ erDiagram
 | Frontend | Jinja2 templates, plain CSS, Chart.js |
 | Testing | Pytest |
 
-## Run it locally
+## Runing it locally
 
 ```bash
 git clone https://github.com/<your-username>/mental-health-companion.git
@@ -168,14 +168,7 @@ mental-health-companion/
 - **No helpline numbers are hard-coded.** They differ by country, so the Resources page tells students to look up their local one.
 - **Passwords are hashed** with Werkzeug and each user only sees their own data.
 
-## What I'd like to build next
+## Any discussions and suggestions from the viewers are always welcome!
 
-- Replace the keyword chatbot with a trained classifier or an LLM
-- Plug in the TF-IDF and Logistic Regression model from the notebook
-- Daily check-in reminders
-- Anonymous, opt-in trends for campus counselors
-- Support for more languages
-
-## License
-
-Made for academic and learning purposes.
+## Author
+SIDHESWAR SAHOO
